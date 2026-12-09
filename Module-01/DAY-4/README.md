@@ -26,7 +26,13 @@ To write a Java program that reads an array of integers and finds the index of a
 
 
 ## PROGRAM:
-
+ ```
+/*
+Program to implement a Static method using Java
+Developed by: THARUN V
+RegisterNumber: 212224230290
+*/
+```
 ## SOURCE CODE:
 ```java
 import java.util.Scanner;
