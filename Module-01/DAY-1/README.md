@@ -43,7 +43,13 @@ To write a Java program that reads two integer numbers from the user and perform
 
 
 ## PROGRAM:
-
+ ```
+/*
+Program to implement a Static method using Java
+Developed by: THARUN V
+RegisterNumber: 212224230290
+*/
+```
 ## Sourcecode.java:
 ```java
 import java.util.Scanner;
