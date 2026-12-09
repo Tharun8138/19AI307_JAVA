@@ -1,25 +1,35 @@
-# Ex.No:4(D) FINAL & STATIC IN JAVA
+# Ex.No:4(D) DESIGN PATTERN -- ABSTRACT FACTORY
+
+## QUESTION:
+Create a program that sends different types of notifications: "email", "sms", and "push". Use the Factory Pattern to generate the appropriate notification sender and call its notifyUser() method.
 
 ## AIM:
-   To create a Java program to perform final & static keyword for below situation Employee object contains member 'Emp_Id'. It contains object named name, which contains its own informations such as Fname, Mname, Lname.
- 
-## ALGORITHM :
-1.	Start the Program.
-2.	Define class `Name`:
--	a) Declare three `String` variables: `Fname`, `Mname`, and `Lname`
--	b) Define method `dispName(String fn, String mn, String ln)`:
--	i) Print the full name using the passed parameters `fn`, `mn`, and `ln`
-3.	Define class `Employee`:
--	a) Declare an integer variable `Emp_Id`
--	b) Create an instance of `Name` called `obj`
--	c) Define method `disp(int id)`:
--	i) Print the employee ID
--	ii) Create a new `Name` object and call `dispName("B", "Leo", "John")` to display the name
-4.	Define `Main` class with `main` method:
--	a) Create an `Employee` object `emp`
--	b) Call `emp.disp(101)` to display the employee details
-5.	End
+To develop a Java program that uses the Factory Pattern to generate different types of notifications—Email, SMS, and Push—and call the appropriate notifyUser() method based on user input.
 
+## ALGORITHM :
+1. Define a Notification interface with a method notifyUser().
+
+2. Implement three classes EmailNotification, SMSNotification, and PushNotification, each overriding notifyUser() with specific behavior.
+
+3. Create a NotificationFactory class containing a method createNotification(String type) that:
+
+4. Returns an EmailNotification object when type is "email".
+
+5. Returns an SMSNotification object when type is "sms".
+
+6. Returns a PushNotification object when type is "push".
+
+7. Returns null for invalid types.
+
+8. Create a NotificationFactory object.
+
+9. Read user input in a loop until "exit" is entered.
+
+10. Use the factory to create the correct notification object.
+
+11. If the object is valid, call notifyUser(); otherwise print an error message.
+
+12. Close the scanner after exiting the loop.
 
 
 
@@ -28,23 +38,73 @@
 ## PROGRAM:
  ```
 /*
-Program to implement a final & Static using Java
-Developed by: 
-RegisterNumber:  
+Program to implement a Class and Objects using Java
+Developed by:  THARUN V
+RegisterNumber: 212224230290
 */
 ```
+## SOURCE CODE:
+```java
+import java.util.Scanner;
 
-## Sourcecode.java:
+interface Notification {
+    void notifyUser();
+}
 
+class EmailNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending Email Notification");
+    }
+}
 
+class SMSNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending SMS Notification");
+    }
+}
+
+class PushNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending Push Notification");
+    }
+}
+
+class NotificationFactory {
+    public Notification createNotification(String type) {
+        if (type == null) return null;
+        if (type.equalsIgnoreCase("email")) return new EmailNotification();
+        else if (type.equalsIgnoreCase("sms")) return new SMSNotification();
+        else if (type.equalsIgnoreCase("push")) return new PushNotification();
+        return null;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        NotificationFactory factory = new NotificationFactory();
+        while (true) {
+            String input = sc.nextLine();
+            if (input.equalsIgnoreCase("exit")) break;
+            Notification n = factory.createNotification(input);
+            if (n != null) n.notifyUser();
+            else System.out.println("Invalid notification type: " + input);
+        }
+        sc.close();
+    }
+}
+```
 
 
 
 
 
 ## OUTPUT:
-
+<img width="943" height="423" alt="image" src="https://github.com/user-attachments/assets/4bf885fa-c016-47dd-bfe0-edf37e8a39e5" />
 
 
 ## RESULT:
-Thus, the java program to perform final & static keyword was executed successfully.
+Therefore the program successfully creates and sends the appropriate notification type using the Factory Pattern.
+
+
+
