@@ -20,7 +20,13 @@ To write a Java program that finds the absolute value of a given number using th
 
 
 ## PROGRAM:
-
+ ```
+/*
+Program to implement a Static method using Java
+Developed by: THARUN V
+RegisterNumber: 212224230290
+*/
+```
 
 ## SOURCE CODE:
 ```java
